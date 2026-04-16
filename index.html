@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messenger</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="auth-screen" class="screen">
+    <div class="auth-card">
+        <h1>Messenger</h1>
+        <p class="subtitle">Регистрация, вход и переписка через API бэкенда.</p>
+
+        <label class="field">
+            <span>Имя</span>
+            <input id="name-input" placeholder="Введите имя">
+        </label>
+
+        <label class="field">
+            <span>Email</span>
+            <input id="email-input" type="email" placeholder="Введите email">
+        </label>
+
+        <label class="field">
+            <span>Пароль</span>
+            <input id="password-input" type="password" placeholder="Введите пароль">
+        </label>
+
+        <div class="actions">
+            <button id="register-button" type="button">Register</button>
+            <button id="login-button" type="button">Login</button>
+        </div>
+
+        <p id="auth-status" class="status"></p>
+    </div>
+</div>
+
+<div id="app-screen" class="screen hidden">
+    <header class="topbar">
+        <div>
+            <h1>Messenger</h1>
+            <p id="session-caption" class="subtitle"></p>
+        </div>
+        <div class="topbar-actions">
+            <button id="refresh-button" type="button">Refresh</button>
+            <button id="logout-button" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main id="app-shell">
+        <aside class="sidebar">
+            <section class="panel">
+                <h2>Users</h2>
+                <p id="users-status" class="status small"></p>
+                <ul id="users-list" class="list"></ul>
+            </section>
+
+            <section class="panel">
+                <h2>Contacts</h2>
+                <p id="contacts-status" class="status small"></p>
+                <ul id="contacts-list" class="list"></ul>
+            </section>
+        </aside>
+
+        <section class="chat">
+            <div class="chat-header">
+                <div>
+                    <h2 id="chat-title">Select user</h2>
+                    <p id="chat-subtitle" class="subtitle">Выберите пользователя, чтобы открыть диалог.</p>
+                </div>
+                <p id="chat-status" class="status small"></p>
+            </div>
+
+            <div id="messages" class="messages"></div>
+
+            <form id="message-form" class="input-row">
+                <input id="message-input" placeholder="Type message">
+                <button id="send-button" type="submit">Send</button>
+            </form>
+        </section>
+    </main>
+</div>
+
+<script>
+    window.__APP_CONFIG__ = {
+        apiBaseUrl: "http://localhost:5241/api"
+    };
+</script>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
